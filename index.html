@@ -37,7 +37,7 @@
             flex-direction: column;
             overflow-x: hidden;
         }
-        
+
         .top-banner {
             background: linear-gradient(90deg, #801414 0%, var(--accent) 50%, #801414 100%);
             color: #ffffff;
@@ -73,7 +73,7 @@
         #flash-overlay.flash-correct {
             background-color: rgba(34, 197, 94, 0.25);
             opacity: 1;
-            transition: none; 
+            transition: none;
         }
 
         #flash-overlay.flash-wrong {
@@ -132,7 +132,7 @@
             color: var(--text-main);
             font-weight: 700;
         }
-        
+
         .timer-display {
             background-color: rgba(192, 38, 38, 0.15);
             color: #f87171;
@@ -221,7 +221,6 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
 
-        /* Adjusted Logo Styling for the Dashboard */
         .logo {
             width: 150px;
             height: 150px;
@@ -340,7 +339,6 @@
             color: #f87171;
         }
 
-        /* History Section */
         .history-section {
             width: 100%;
             margin-top: 0.75rem;
@@ -478,7 +476,7 @@
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
-        
+
         .setting-inline-group {
             display: flex;
             gap: 1rem;
@@ -535,6 +533,263 @@
 
         .multimode-sub-options .checkbox-row {
             font-size: 0.85rem;
+        }
+
+        /* ============ BACKGROUND AUDIO & AFFECTIVE INTERFERENCE ============ */
+        .audio-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-test-audio {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #f87171;
+            padding: 0.25rem 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            gap: 0.35rem;
+        }
+
+        .btn-test-audio:hover {
+            background: rgba(192, 38, 38, 0.15);
+            border-color: var(--accent-border);
+        }
+
+        .btn-test-audio.active {
+            background: rgba(192, 38, 38, 0.22);
+            border-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .audio-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.45rem;
+        }
+
+        .audio-mode-btn {
+            grid-column: span 2;
+            background: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.55rem 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .audio-mode-btn.span-half {
+            grid-column: span 3;
+        }
+
+        .audio-mode-btn:hover {
+            background: var(--surface-hover);
+            border-color: #3f3f46;
+            color: var(--text-main);
+        }
+
+        .audio-mode-btn.active {
+            background: rgba(192, 38, 38, 0.16);
+            border-color: var(--accent);
+            color: #f87171;
+            font-weight: 700;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .audio-sub-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .audio-sub-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        #setting-bg-audio-track {
+            border-color: var(--accent-border);
+        }
+
+        #setting-bg-audio-track:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .audio-mix-note {
+            background: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .custom-audio-box {
+            background: var(--surface-color);
+            border: 1px dashed #3f3f46;
+            border-radius: 0.6rem;
+            padding: 0.75rem 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .custom-audio-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            min-width: 0;
+        }
+
+        .custom-audio-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .custom-audio-sub {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .custom-audio-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .btn-upload-audio {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.45rem 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .btn-upload-audio:hover {
+            border-color: var(--accent-border);
+            background: rgba(192, 38, 38, 0.14);
+            color: #f87171;
+        }
+
+        .btn-remove-audio {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.45rem 0.6rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-remove-audio:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .volume-control-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 0.15rem;
+        }
+
+        .volume-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            min-width: 52px;
+        }
+
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(to right, var(--accent) 0%, var(--accent) 35%, #27272a 35%, #27272a 100%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 8px var(--accent-glow);
+            cursor: pointer;
+        }
+
+        .volume-value {
+            font-size: 0.8rem;
+            font-family: monospace;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 36px;
+            text-align: right;
+        }
+
+        .audio-status-note {
+            font-size: 0.76rem;
+            line-height: 1.4;
+            padding: 0.45rem 0.65rem;
+            border-radius: 0.45rem;
+            border: 1px solid var(--border);
+            background: var(--surface-color);
+            color: var(--text-muted);
+        }
+
+        .audio-status-note.warn {
+            border-color: rgba(245, 158, 11, 0.4);
+            background: rgba(245, 158, 11, 0.1);
+            color: #fbbf24;
+        }
+
+        .audio-status-note.playing {
+            border-color: var(--accent-border);
+            background: rgba(192, 38, 38, 0.12);
+            color: #f87171;
         }
 
         .level-grid {
@@ -617,6 +872,11 @@
             font-weight: 600;
         }
 
+        select option {
+            background: var(--surface-color);
+            color: var(--text-main);
+        }
+
         .footer-subtext {
             margin-top: 1.5rem;
             font-size: 0.75rem;
@@ -625,11 +885,10 @@
             text-transform: uppercase;
         }
 
-        /* Subtle, minimalist footer */
         .credit {
             font-size: 0.75rem;
-            color: #555555; 
-            font-weight: 300; 
+            color: #555555;
+            font-weight: 300;
             letter-spacing: 0.05em;
             padding: 1.5rem;
             margin-top: auto;
@@ -747,6 +1006,14 @@
                 max-width: 100vw;
                 right: -105vw;
             }
+            .audio-mode-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .audio-mode-btn { grid-column: span 1; }
+            .audio-mode-btn.span-half { grid-column: span 1; }
+            .audio-mode-btn[data-audio-mode="random"] { grid-column: span 2; }
+            .custom-audio-box { flex-direction: column; align-items: stretch; }
+            .custom-audio-actions { justify-content: flex-end; }
             .modal-content { padding: 1.5rem 1.15rem; width: calc(100% - 1.5rem); }
             .level-grid { grid-template-columns: repeat(4, 1fr); }
             .footer-subtext { text-align: center; line-height: 1.5; }
@@ -803,16 +1070,14 @@
 
     <main>
         <div class="stage" id="game-stage">
-            
+
             <!-- Dashboard Screen -->
             <div class="screen" id="dashboard-screen">
-                
-                <!-- Updated Brand Logo -->
                 <img src="mb_3.png" alt="Mindbuilding Logo" class="logo">
-                
+
                 <h1>SEMANTIC LTMR</h1>
                 <p>Train rapid semantic lookup, inhibition control, and peripheral vigilance. Includes Cross Sum, Modulo, Part-Whole, and Semantic relations.</p>
-                
+
                 <div class="dashboard-grid">
                     <div class="dash-card">
                         <h3>Today's Sessions</h3>
@@ -918,14 +1183,14 @@
             <button id="btn-close-settings">Close</button>
         </div>
         <div class="panel-content">
-            
+
             <div class="setting-card">
                 <label>Session Duration Mode</label>
                 <select id="setting-session-mode">
                     <option value="trials">Fixed Trials (32)</option>
                     <option value="time">Continuous Time</option>
                 </select>
-                
+
                 <div id="time-input-controls" class="hidden" style="margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
                     <div class="setting-inline-group" style="justify-content: space-between;">
                         <span>Duration (Minutes):</span>
@@ -941,7 +1206,7 @@
                     <option value="adaptive">Adaptive (PASAT-Style Streaks)</option>
                     <option value="manual">Manual (Fixed Level)</option>
                 </select>
-                
+
                 <div id="adaptive-controls" class="hidden" style="margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
                     <label>Adaptive Settings (PASAT)</label>
                     <div class="setting-inline-group" style="margin-top:0.5rem; justify-content: space-between;">
@@ -998,6 +1263,65 @@
                 </div>
             </div>
 
+            <!-- Background Audio & Affective Interference -->
+            <div class="setting-card" id="background-audio-card">
+                <div class="audio-card-header">
+                    <label>Background Audio & Affective Interference</label>
+                    <button type="button" class="btn-test-audio" id="btn-test-bg-audio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                        <span id="lbl-test-bg-audio">Test Audio</span>
+                    </button>
+                </div>
+
+                <div class="audio-mode-grid" id="bg-audio-mode-grid">
+                    <button type="button" class="audio-mode-btn" data-audio-mode="silent">Silent</button>
+                    <button type="button" class="audio-mode-btn" data-audio-mode="pink">Pink Noise</button>
+                    <button type="button" class="audio-mode-btn" data-audio-mode="siren">Urban Siren</button>
+                    <button type="button" class="audio-mode-btn span-half" data-audio-mode="affective">Affective Track</button>
+                    <button type="button" class="audio-mode-btn span-half" data-audio-mode="random">Random Affective Mix</button>
+                </div>
+
+                <div class="audio-sub-group hidden" id="affective-select-group">
+                    <div class="audio-sub-label">Select Built-In Affective Sound</div>
+                    <select id="setting-bg-audio-track"></select>
+                </div>
+
+                <div class="audio-mix-note hidden" id="random-mix-info">
+                    Cycles randomly through your 15 built-in affective tracks (plus any uploaded custom audio), skipping any file that fails to load.
+                </div>
+
+                <div class="custom-audio-box">
+                    <div class="custom-audio-meta">
+                        <span class="custom-audio-title" id="custom-audio-title">Custom Audio File</span>
+                        <span class="custom-audio-sub" id="custom-audio-sub">Upload your own MP3, WAV, or M4A distraction audio</span>
+                    </div>
+                    <div class="custom-audio-actions">
+                        <input type="file" id="bg-audio-file-input" class="hidden" accept=".mp3,.wav,.m4a,.ogg,audio/*">
+                        <button type="button" class="btn-upload-audio" id="btn-upload-bg-audio">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Upload Audio
+                        </button>
+                        <button type="button" class="btn-remove-audio hidden" id="btn-remove-bg-audio" title="Remove custom audio">Remove</button>
+                    </div>
+                </div>
+
+                <div class="volume-control-row">
+                    <span class="volume-label">Volume</span>
+                    <input type="range" class="volume-slider" id="setting-bg-audio-volume" min="0" max="100" value="35">
+                    <span class="volume-value" id="lbl-bg-audio-volume">35%</span>
+                </div>
+
+                <div class="audio-status-note hidden" id="bg-audio-status"></div>
+            </div>
+
             <div class="setting-card">
                 <label>Manual Level Override (Sets Start Point)</label>
                 <div class="level-grid" id="level-grid"></div>
@@ -1023,6 +1347,30 @@
     </footer>
 
     <script>
+        // =========================================================================
+        // AFFECTIVE AUDIO LIBRARY (TURPENSTEIN/POSNER/audio/)
+        // Exact case-sensitive filenames matching your GitHub repository.
+        // =========================================================================
+        const AFFECTIVE_TRACKS = [
+            { id: 'baby_crying', name: 'Upset Baby Crying', category: 'Distress', src: 'audio/baby-upset-crying-1yr-old-leo-manitoulin-island-summer-05-23030.mp3' },
+            { id: 'low_freq_growl', name: 'Low-Frequency Growl', category: 'Threat', src: 'audio/aggressive-low-frequency-growl-sound-effects-608306.mp3' },
+            { id: 'scary_door', name: 'Scary Wooden Door', category: 'Suspense', src: 'audio/scary-wooden-door-opening-190.wav' },
+            { id: 'creaky_door', name: 'Creaky Door Open', category: 'Suspense', src: 'audio/creaky-door-open-195.wav' },
+            { id: 'mosquito_buzz', name: 'Mosquito Buzz', category: 'Irritation', src: 'audio/Mosquito sound.wav' },
+            { id: 'distressed_moaning', name: 'Distressed Moaning', category: 'Distress', src: 'audio/moaning.m4a' },
+            { id: 'chip_crunching', name: 'Chip Crunching', category: 'Misophonia', src: 'audio/human-eating-a-potato-chip-131.wav' },
+            { id: 'dry_cereal', name: 'Dry Cereal Eating', category: 'Misophonia', src: 'audio/human-eating-dry-cereal-130.wav' },
+            { id: 'loud_eating', name: 'Loud Eating', category: 'Misophonia', src: 'audio/hungry-man-eating-2252.wav' },
+            { id: 'throat_swallowing', name: 'Throat Swallowing', category: 'Misophonia', src: 'audio/swallowing-a-water-drink-in-the-throat-150.wav' },
+            { id: 'pig_drinking', name: 'Pig Drinking Water', category: 'Aversive', src: 'audio/farm-pig-drinking-water-2242.wav' },
+            { id: 'animal_eating_meat', name: 'Animal Eating Meat', category: 'Aversive', src: 'audio/animal-eating-juicy-meat-2246.wav' },
+            { id: 'electric_buzz', name: 'Electric Buzz', category: 'Irritation', src: 'audio/electric buzz.wav' },
+            { id: 'car_horn', name: 'Car Horn', category: 'Irritation', src: 'audio/car horn.wav' },
+            { id: 'chopping_wood', name: 'Chopping Wood', category: 'Noise', src: 'audio/chooping wood.wav' }
+        ];
+
+        const CUSTOM_TRACK_ID = '__custom__';
+
         // Extended levels list up to level 20 to support unbounded progression
         const ALL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 14, 15, 16, 17, 18, 19, 20];
 
@@ -1051,17 +1399,17 @@
             consecutiveErrors: 0,
             currentTrialIndex: 0,
             phase: 'dashboard',
-            
+
             inputLocked: false,
             isPaused: false,
             lastPhase: null,
             trialStartTime: 0,
             trialTotalTime: 0,
-            
+
             sessionStartTime: 0,
             timeElapsedSeconds: 0,
             globalTimerInterval: null,
-            
+
             autoAdvanceTimer: null,
             trialTimeout: null,
             transitionTimeout: null,
@@ -1080,23 +1428,13 @@
                 adaptiveDownThreshold: 3,
                 classicMode: true,
                 multiMode: true,
-                multiTasks: {
-                    'meaning': true,
-                    'physical': true,
-                    'category': true,
-                    'part-whole': true,
-                    'functional': true,
-                    'color-property': true,
-                    'antonyms': true,
-                    'action-object': true,
-                    'cross-sum': true,
-                    'modulo': true,
-                    'odd-even': true,
-                    'prime': true
-                },
+                multiTasks: { ...DEFAULT_MULTI_TASKS },
                 ufoiv: false,
                 inversion: false,
                 soundEnabled: true,
+                bgAudioMode: 'silent',
+                bgAudioTrack: AFFECTIVE_TRACKS[0].id,
+                bgAudioVolume: 35,
                 autoAdvanceDelay: 1.25,
                 fixedLevel: 1,
                 sameKey: 'KeyS',
@@ -1111,29 +1449,442 @@
         };
 
         let audioCtx = null;
+        function ensureAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
         function playTone(success) {
             if (!state.settings.soundEnabled) return;
             try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                const ctx = ensureAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
                 osc.type = success ? 'sine' : 'sawtooth';
-                osc.frequency.setValueAtTime(success ? 620 : 160, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                osc.frequency.setValueAtTime(success ? 620 : 160, ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
                 osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.connect(ctx.destination);
                 osc.start();
-                osc.stop(audioCtx.currentTime + 0.15);
-            } catch(e) {}
+                osc.stop(ctx.currentTime + 0.15);
+            } catch (e) {}
         }
 
+        // ============ BACKGROUND AUDIO ENGINE (Synth + HTML5 + IndexedDB) ============
+        const AUDIO_DB_NAME = 'mb_sem_ltmr_audio_db';
+        const AUDIO_DB_STORE = 'custom_audio';
+
+        function openAudioDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+                const req = indexedDB.open(AUDIO_DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(AUDIO_DB_STORE)) {
+                        db.createObjectStore(AUDIO_DB_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveCustomAudioToDB(file) {
+            try {
+                const db = await openAudioDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(AUDIO_DB_STORE, 'readwrite');
+                    tx.objectStore(AUDIO_DB_STORE).put({
+                        name: file.name,
+                        type: file.type || 'audio/mpeg',
+                        blob: file
+                    }, 'active');
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (e) {
+                // Keep in-memory playback working even if storage quota is blocked
+            }
+        }
+
+        async function loadCustomAudioFromDB() {
+            try {
+                const db = await openAudioDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(AUDIO_DB_STORE, 'readonly');
+                    const req = tx.objectStore(AUDIO_DB_STORE).get('active');
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function clearCustomAudioFromDB() {
+            try {
+                const db = await openAudioDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(AUDIO_DB_STORE, 'readwrite');
+                    tx.objectStore(AUDIO_DB_STORE).delete('active');
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (e) {}
+        }
+
+        const bgAudio = {
+            el: new Audio(),
+            gainNode: null,
+            synthNodes: [],
+            activeKind: null, // 'synth' | 'file' | null
+            isPlaying: false,
+            isPreviewing: false,
+            isPaused: false,
+            currentTrackId: null,
+            failedTrackIds: new Set(),
+            playToken: 0,
+            customUrl: null,
+            customFileName: null,
+
+            setStatus(message, type = '') {
+                const el = document.getElementById('bg-audio-status');
+                if (!el) return;
+                if (!message) {
+                    el.textContent = '';
+                    el.className = 'audio-status-note hidden';
+                    return;
+                }
+                el.textContent = message;
+                el.className = `audio-status-note${type ? ' ' + type : ''}`;
+            },
+
+            getNormalizedVolume() {
+                return Math.max(0, Math.min(1, (Number(state.settings.bgAudioVolume) || 0) / 100));
+            },
+
+            getSynthGainScale() {
+                if (state.settings.bgAudioMode === 'pink') return 0.45;
+                if (state.settings.bgAudioMode === 'siren') return 0.22;
+                return 0.35;
+            },
+
+            setVolume(val) {
+                const v = Math.max(0, Math.min(1, Number(val) / 100));
+                this.el.volume = v;
+                if (this.gainNode && audioCtx && !this.isPaused) {
+                    this.gainNode.gain.setTargetAtTime(v * this.getSynthGainScale(), audioCtx.currentTime, 0.03);
+                }
+            },
+
+            stopSynthNodes() {
+                this.synthNodes.forEach(node => {
+                    try { if (typeof node.stop === 'function') node.stop(); } catch (e) {}
+                    try { node.disconnect(); } catch (e) {}
+                });
+                this.synthNodes = [];
+                if (this.gainNode) {
+                    try { this.gainNode.disconnect(); } catch (e) {}
+                    this.gainNode = null;
+                }
+            },
+
+            stopFile() {
+                try {
+                    this.el.pause();
+                    this.el.currentTime = 0;
+                    this.el.removeAttribute('src');
+                    this.el.load();
+                } catch (e) {}
+            },
+
+            stop(clearStatus = true) {
+                this.playToken++;
+                this.activeKind = null;
+                this.isPlaying = false;
+                this.isPreviewing = false;
+                this.isPaused = false;
+                this.currentTrackId = null;
+                this.stopSynthNodes();
+                this.stopFile();
+                if (clearStatus) this.setStatus('');
+                updateTestAudioButtonUI();
+            },
+
+            pause() {
+                if (!this.isPlaying || this.isPaused) return;
+                this.isPaused = true;
+                if (this.activeKind === 'file') {
+                    this.el.pause();
+                } else if (this.activeKind === 'synth' && this.gainNode && audioCtx) {
+                    this.gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+                }
+            },
+
+            resume() {
+                if (!this.isPlaying || !this.isPaused) return;
+                this.isPaused = false;
+                if (this.activeKind === 'file') {
+                    const token = this.playToken;
+                    this.el.play().catch(() => {
+                        if (token !== this.playToken) return;
+                        this.setStatus('Audio resume blocked by browser — click anywhere to continue.', 'warn');
+                    });
+                } else if (this.activeKind === 'synth' && this.gainNode && audioCtx) {
+                    ensureAudioCtx();
+                    this.gainNode.gain.setTargetAtTime(
+                        this.getNormalizedVolume() * this.getSynthGainScale(),
+                        audioCtx.currentTime,
+                        0.04
+                    );
+                }
+            },
+
+            startPinkNoise() {
+                const ctx = ensureAudioCtx();
+                const bufferSize = ctx.sampleRate * 4;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const output = buffer.getChannelData(0);
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+                    b6 = white * 0.115926;
+                }
+                const source = ctx.createBufferSource();
+                source.buffer = buffer;
+                source.loop = true;
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(this.getNormalizedVolume() * 0.45, ctx.currentTime);
+                source.connect(gain);
+                gain.connect(ctx.destination);
+                source.start();
+
+                this.gainNode = gain;
+                this.synthNodes = [source];
+                this.activeKind = 'synth';
+                this.isPlaying = true;
+                this.setStatus(this.isPreviewing ? 'Previewing: Pink Noise' : '', this.isPreviewing ? 'playing' : '');
+            },
+
+            startUrbanSiren() {
+                const ctx = ensureAudioCtx();
+                const osc = ctx.createOscillator();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(680, ctx.currentTime);
+
+                const lfo = ctx.createOscillator();
+                lfo.type = 'sine';
+                lfo.frequency.setValueAtTime(0.24, ctx.currentTime);
+
+                const lfoGain = ctx.createGain();
+                lfoGain.gain.setValueAtTime(240, ctx.currentTime);
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1050, ctx.currentTime);
+                filter.Q.setValueAtTime(1.1, ctx.currentTime);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(this.getNormalizedVolume() * 0.22, ctx.currentTime);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                lfo.start();
+
+                this.gainNode = gain;
+                this.synthNodes = [osc, lfo, lfoGain, filter];
+                this.activeKind = 'synth';
+                this.isPlaying = true;
+                this.setStatus(this.isPreviewing ? 'Previewing: Urban Siren' : '', this.isPreviewing ? 'playing' : '');
+            },
+
+            getTrackObject(trackId) {
+                if (trackId === CUSTOM_TRACK_ID && this.customUrl) {
+                    return {
+                        id: CUSTOM_TRACK_ID,
+                        name: this.customFileName || 'Custom Audio',
+                        category: 'Custom',
+                        src: this.customUrl,
+                        isCustom: true
+                    };
+                }
+                return AFFECTIVE_TRACKS.find(t => t.id === trackId) || AFFECTIVE_TRACKS[0];
+            },
+
+            getRandomPool(excludeId = null) {
+                const pool = [...AFFECTIVE_TRACKS];
+                if (this.customUrl) {
+                    pool.push({
+                        id: CUSTOM_TRACK_ID,
+                        name: this.customFileName || 'Custom Audio',
+                        category: 'Custom',
+                        src: this.customUrl,
+                        isCustom: true
+                    });
+                }
+                const playable = pool.filter(t => !this.failedTrackIds.has(t.id));
+                if (playable.length > 1 && excludeId) {
+                    return playable.filter(t => t.id !== excludeId);
+                }
+                return playable;
+            },
+
+            playFileTrack(track, loop, token) {
+                if (!track || !track.src) return;
+                this.currentTrackId = track.id;
+                this.activeKind = 'file';
+                this.isPlaying = true;
+                this.el.loop = loop;
+                this.el.volume = this.getNormalizedVolume();
+                this.el.src = track.isCustom ? track.src : encodeURI(track.src);
+
+                const p = this.el.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        if (token !== this.playToken || this.currentTrackId !== track.id) return;
+                        if (this.isPreviewing) {
+                            this.setStatus(`Previewing: ${track.name} (${track.category})`, 'playing');
+                        } else {
+                            this.setStatus('');
+                        }
+                    }).catch(() => {
+                        if (token !== this.playToken) return;
+                        this.handleTrackLoadFailure(track, token);
+                    });
+                }
+            },
+
+            handleTrackLoadFailure(track, token) {
+                if (token !== this.playToken || this.currentTrackId !== track.id || this.failedTrackIds.has(track.id)) return;
+                this.failedTrackIds.add(track.id);
+
+                if (state.settings.bgAudioMode === 'random') {
+                    const remaining = this.getRandomPool(track.id);
+                    if (remaining.length > 0) {
+                        const next = remaining[Math.floor(Math.random() * remaining.length)];
+                        this.playFileTrack(next, false, token);
+                        return;
+                    }
+                    this.stop(false);
+                    this.setStatus('No playable audio files found in audio/ yet — check your files or upload a custom track.', 'warn');
+                    return;
+                }
+
+                this.stop(false);
+                if (track.isCustom) {
+                    this.setStatus('Could not play this custom audio file. Try another MP3, WAV, or M4A.', 'warn');
+                } else {
+                    this.setStatus(`Could not load: ${track.src} — verify the file exists in audio/ or upload a custom file.`, 'warn');
+                }
+            },
+
+            start(preview = false) {
+                const mode = state.settings.bgAudioMode || 'silent';
+                if (mode === 'silent') {
+                    this.stop(false);
+                    this.setStatus(preview ? 'Mode is set to Silent. Pick Pink Noise, Urban Siren, or an Affective mode to preview.' : '');
+                    return;
+                }
+
+                this.stop(false);
+                this.isPreviewing = preview;
+                this.isPaused = false;
+                this.failedTrackIds.clear();
+                const token = this.playToken;
+
+                if (mode === 'pink') {
+                    this.startPinkNoise();
+                } else if (mode === 'siren') {
+                    this.startUrbanSiren();
+                } else if (mode === 'affective') {
+                    const track = this.getTrackObject(state.settings.bgAudioTrack);
+                    this.playFileTrack(track, true, token);
+                } else if (mode === 'random') {
+                    const pool = this.getRandomPool();
+                    if (pool.length === 0) {
+                        this.setStatus('No tracks configured yet.', 'warn');
+                        return;
+                    }
+                    const picked = pool[Math.floor(Math.random() * pool.length)];
+                    this.playFileTrack(picked, false, token);
+                }
+                updateTestAudioButtonUI();
+            },
+
+            startSessionAudio() {
+                this.start(false);
+            },
+
+            togglePreview() {
+                if (this.isPreviewing && this.isPlaying) {
+                    this.stop(true);
+                } else {
+                    this.start(true);
+                }
+            },
+
+            setCustomFile(blobOrFile, name) {
+                if (this.customUrl) {
+                    try { URL.revokeObjectURL(this.customUrl); } catch (e) {}
+                }
+                this.customUrl = URL.createObjectURL(blobOrFile);
+                this.customFileName = name;
+                this.failedTrackIds.delete(CUSTOM_TRACK_ID);
+            },
+
+            clearCustomFile() {
+                if (this.customUrl) {
+                    try { URL.revokeObjectURL(this.customUrl); } catch (e) {}
+                }
+                this.customUrl = null;
+                this.customFileName = null;
+                this.failedTrackIds.delete(CUSTOM_TRACK_ID);
+                if (state.settings.bgAudioTrack === CUSTOM_TRACK_ID) {
+                    state.settings.bgAudioTrack = AFFECTIVE_TRACKS[0].id;
+                }
+            }
+        };
+
+        bgAudio.el.addEventListener('error', () => {
+            if (!bgAudio.isPlaying || bgAudio.activeKind !== 'file' || !bgAudio.currentTrackId) return;
+            const track = bgAudio.getTrackObject(bgAudio.currentTrackId);
+            bgAudio.handleTrackLoadFailure(track, bgAudio.playToken);
+        });
+
+        bgAudio.el.addEventListener('ended', () => {
+            if (!bgAudio.isPlaying || bgAudio.isPaused || state.settings.bgAudioMode !== 'random') return;
+            const pool = bgAudio.getRandomPool(bgAudio.currentTrackId);
+            if (pool.length === 0) {
+                bgAudio.stop(false);
+                return;
+            }
+            const next = pool[Math.floor(Math.random() * pool.length)];
+            bgAudio.playFileTrack(next, false, bgAudio.playToken);
+        });
+
+        // DOM References
         const dashboardScreen = document.getElementById('dashboard-screen');
         const welcomeScreen = document.getElementById('welcome-screen');
         const ruleScreen = document.getElementById('rule-screen');
         const trainingContainer = document.getElementById('training-container');
         const summaryModal = document.getElementById('summary-modal');
-        const summaryModalContent = document.getElementById('summary-modal-content');
         const pauseScreen = document.getElementById('pause-screen');
 
         const navLogo = document.getElementById('nav-logo');
@@ -1146,7 +1897,7 @@
         const btnResume = document.getElementById('btn-resume');
         const btnAbortSession = document.getElementById('btn-abort-session');
         const btnClearHistory = document.getElementById('btn-clear-history');
-        
+
         const settingsBtn = document.getElementById('btn-settings');
         const closeSettingsBtn = document.getElementById('btn-close-settings');
         const settingsPanel = document.getElementById('settings-panel');
@@ -1157,10 +1908,9 @@
         const ruleInstructionHint = document.getElementById('rule-instruction-hint');
 
         const cueDisplay = document.getElementById('cue-display');
-        const stimulusPlacementArea = document.getElementById('stimulus-placement-area');
         const stimulusLeft = document.getElementById('stimulus-left');
         const stimulusRight = document.getElementById('stimulus-right');
-        
+
         const sameBtn = document.getElementById('btn-same');
         const diffBtn = document.getElementById('btn-diff');
         const lblKeySame = document.getElementById('lbl-key-same');
@@ -1168,11 +1918,11 @@
 
         const bindSameBtn = document.getElementById('bind-same');
         const bindDiffBtn = document.getElementById('bind-diff');
-        
+
         const settingSessionMode = document.getElementById('setting-session-mode');
         const settingSessionMinutes = document.getElementById('setting-session-minutes');
         const timeInputControls = document.getElementById('time-input-controls');
-        
+
         const settingProgressionMode = document.getElementById('setting-progression-mode');
         const adaptiveControls = document.getElementById('adaptive-controls');
         const settingAdaptiveUp = document.getElementById('setting-adaptive-up');
@@ -1185,6 +1935,20 @@
         const settingInversion = document.getElementById('setting-inversion');
         const settingSound = document.getElementById('setting-sound');
         const levelGrid = document.getElementById('level-grid');
+
+        // Background Audio UI Refs
+        const btnTestBgAudio = document.getElementById('btn-test-bg-audio');
+        const lblTestBgAudio = document.getElementById('lbl-test-bg-audio');
+        const affectiveSelectGroup = document.getElementById('affective-select-group');
+        const settingBgAudioTrack = document.getElementById('setting-bg-audio-track');
+        const randomMixInfo = document.getElementById('random-mix-info');
+        const bgAudioFileInput = document.getElementById('bg-audio-file-input');
+        const btnUploadBgAudio = document.getElementById('btn-upload-bg-audio');
+        const btnRemoveBgAudio = document.getElementById('btn-remove-bg-audio');
+        const customAudioTitle = document.getElementById('custom-audio-title');
+        const customAudioSub = document.getElementById('custom-audio-sub');
+        const settingBgAudioVolume = document.getElementById('setting-bg-audio-volume');
+        const lblBgAudioVolume = document.getElementById('lbl-bg-audio-volume');
 
         const statLevel = document.getElementById('stat-level');
         const statAcc = document.getElementById('stat-acc');
@@ -1199,6 +1963,160 @@
         const dashAccuracy = document.getElementById('dash-accuracy');
         const dashLevel = document.getElementById('dash-level');
         const historyTableBody = document.getElementById('history-table-body');
+
+        function populateAudioTrackSelect(allowFallback = true) {
+            settingBgAudioTrack.innerHTML = '';
+            AFFECTIVE_TRACKS.forEach(track => {
+                const opt = document.createElement('option');
+                opt.value = track.id;
+                opt.textContent = `${track.name} (${track.category})`;
+                settingBgAudioTrack.appendChild(opt);
+            });
+            if (bgAudio.customUrl) {
+                const opt = document.createElement('option');
+                opt.value = CUSTOM_TRACK_ID;
+                opt.textContent = `Custom: ${bgAudio.customFileName || 'Uploaded Audio'}`;
+                settingBgAudioTrack.appendChild(opt);
+            }
+            const exists = Array.from(settingBgAudioTrack.options).some(o => o.value === state.settings.bgAudioTrack);
+            if (!exists) {
+                if (allowFallback) state.settings.bgAudioTrack = AFFECTIVE_TRACKS[0].id;
+                settingBgAudioTrack.value = AFFECTIVE_TRACKS[0].id;
+            } else {
+                settingBgAudioTrack.value = state.settings.bgAudioTrack;
+            }
+        }
+
+        function updateVolumeSliderTrack(val) {
+            const pct = Math.max(0, Math.min(100, Number(val) || 0));
+            settingBgAudioVolume.style.background = `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, #27272a ${pct}%, #27272a 100%)`;
+            lblBgAudioVolume.textContent = `${pct}%`;
+        }
+
+        function updateTestAudioButtonUI() {
+            if (bgAudio.isPreviewing && bgAudio.isPlaying) {
+                btnTestBgAudio.classList.add('active');
+                lblTestBgAudio.textContent = 'Stop Preview';
+            } else {
+                btnTestBgAudio.classList.remove('active');
+                lblTestBgAudio.textContent = 'Test Audio';
+            }
+        }
+
+        function updateAudioSettingsUI(allowFallback = true) {
+            const mode = state.settings.bgAudioMode || 'silent';
+            document.querySelectorAll('#bg-audio-mode-grid .audio-mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-audio-mode') === mode);
+            });
+
+            affectiveSelectGroup.classList.toggle('hidden', mode !== 'affective');
+            randomMixInfo.classList.toggle('hidden', mode !== 'random');
+
+            populateAudioTrackSelect(allowFallback);
+
+            if (bgAudio.customUrl) {
+                customAudioTitle.textContent = 'Custom Audio Loaded';
+                customAudioSub.textContent = bgAudio.customFileName || 'Uploaded Audio';
+                btnRemoveBgAudio.classList.remove('hidden');
+            } else {
+                customAudioTitle.textContent = 'Custom Audio File';
+                customAudioSub.textContent = 'Upload your own MP3, WAV, or M4A distraction audio';
+                btnRemoveBgAudio.classList.add('hidden');
+            }
+
+            settingBgAudioVolume.value = state.settings.bgAudioVolume;
+            updateVolumeSliderTrack(state.settings.bgAudioVolume);
+            updateTestAudioButtonUI();
+        }
+
+        function isSessionAudioActive() {
+            return ['rule', 'stimulus'].includes(state.phase) && !state.isPaused;
+        }
+
+        // Background Audio Event Listeners
+        document.querySelectorAll('#bg-audio-mode-grid .audio-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const newMode = btn.getAttribute('data-audio-mode');
+                state.settings.bgAudioMode = newMode;
+                saveStorage();
+                updateAudioSettingsUI();
+                if (bgAudio.isPreviewing) {
+                    bgAudio.start(true);
+                } else if (isSessionAudioActive()) {
+                    bgAudio.startSessionAudio();
+                } else {
+                    bgAudio.setStatus('');
+                }
+            });
+        });
+
+        settingBgAudioTrack.addEventListener('change', (e) => {
+            state.settings.bgAudioTrack = e.target.value;
+            saveStorage();
+            if (bgAudio.isPreviewing && state.settings.bgAudioMode === 'affective') {
+                bgAudio.start(true);
+            } else if (isSessionAudioActive() && state.settings.bgAudioMode === 'affective') {
+                bgAudio.startSessionAudio();
+            } else {
+                bgAudio.setStatus('');
+            }
+        });
+
+        btnTestBgAudio.addEventListener('click', () => {
+            bgAudio.togglePreview();
+        });
+
+        btnUploadBgAudio.addEventListener('click', () => {
+            bgAudioFileInput.click();
+        });
+
+        bgAudioFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            bgAudioFileInput.value = '';
+            if (!file) return;
+
+            const validExt = /\.(mp3|wav|m4a|ogg)$/i.test(file.name);
+            if (!file.type.startsWith('audio/') && !validExt) {
+                bgAudio.setStatus('Please select a valid MP3, WAV, M4A, or OGG audio file.', 'warn');
+                return;
+            }
+
+            bgAudio.setCustomFile(file, file.name);
+            await saveCustomAudioToDB(file);
+
+            state.settings.bgAudioMode = 'affective';
+            state.settings.bgAudioTrack = CUSTOM_TRACK_ID;
+            saveStorage();
+            updateAudioSettingsUI();
+            bgAudio.setStatus(`Loaded custom audio: ${file.name}`, 'playing');
+
+            if (bgAudio.isPreviewing) {
+                bgAudio.start(true);
+            } else if (isSessionAudioActive()) {
+                bgAudio.startSessionAudio();
+            }
+        });
+
+        btnRemoveBgAudio.addEventListener('click', async () => {
+            const wasUsingCustom = bgAudio.currentTrackId === CUSTOM_TRACK_ID;
+            if (wasUsingCustom) bgAudio.stop(false);
+            bgAudio.clearCustomFile();
+            await clearCustomAudioFromDB();
+            saveStorage();
+            updateAudioSettingsUI();
+            bgAudio.setStatus('Custom audio removed.');
+        });
+
+        settingBgAudioVolume.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            state.settings.bgAudioVolume = Number.isNaN(val) ? 35 : val;
+            updateVolumeSliderTrack(state.settings.bgAudioVolume);
+            bgAudio.setVolume(state.settings.bgAudioVolume);
+        });
+
+        settingBgAudioVolume.addEventListener('change', () => {
+            saveStorage();
+        });
 
         function getTodayKey() {
             const d = new Date();
@@ -1230,7 +2148,7 @@
                 adaptiveControls.classList.add('hidden');
             }
         }
-        
+
         function toggleTimeControls() {
             if (state.settings.sessionMode === 'time') {
                 timeInputControls.classList.remove('hidden');
@@ -1266,6 +2184,15 @@
                 if (!state.settings.multiTasks) {
                     state.settings.multiTasks = { ...DEFAULT_MULTI_TASKS };
                 }
+                if (typeof state.settings.bgAudioVolume !== 'number') {
+                    state.settings.bgAudioVolume = 35;
+                }
+                if (!state.settings.bgAudioMode) {
+                    state.settings.bgAudioMode = 'silent';
+                }
+                if (!state.settings.bgAudioTrack) {
+                    state.settings.bgAudioTrack = AFFECTIVE_TRACKS[0].id;
+                }
                 updateKeybindLabels();
                 settingSessionMode.value = state.settings.sessionMode || 'trials';
                 settingSessionMinutes.value = state.settings.sessionMinutes || 15;
@@ -1281,20 +2208,31 @@
             }
             const savedStats = localStorage.getItem('mb_sem_ltmr_stats_v4');
             if (savedStats) state.lifetimeStats = JSON.parse(savedStats);
-            
+
             const savedMax = localStorage.getItem('mb_sem_ltmr_maxlevel_v4');
             if (savedMax) state.maxLevelReached = parseFloat(savedMax) || 1;
 
             if (state.settings.progressionMode === 'manual') state.level = state.settings.fixedLevel || 1;
             if (!state.settings.multiTasks) state.settings.multiTasks = { ...DEFAULT_MULTI_TASKS };
-            
+
             toggleAdaptiveControls();
             toggleTimeControls();
             syncMultimodeTaskCheckboxes();
             toggleMultimodeTaskOptions();
+            updateAudioSettingsUI(false);
             statLevel.textContent = state.level;
             updateDashboardDisplay();
             buildLevelGrid();
+
+            // Restore previously uploaded custom audio file from IndexedDB
+            loadCustomAudioFromDB().then(record => {
+                if (record && record.blob) {
+                    bgAudio.setCustomFile(record.blob, record.name || 'Uploaded Audio');
+                } else if (state.settings.bgAudioTrack === CUSTOM_TRACK_ID) {
+                    state.settings.bgAudioTrack = AFFECTIVE_TRACKS[0].id;
+                }
+                updateAudioSettingsUI(true);
+            });
         }
 
         function saveStorage() {
@@ -1307,14 +2245,13 @@
             dashSessions.textContent = state.lifetimeStats.totalSessions || 0;
             dashDailySessions.textContent = state.lifetimeStats.dailyLogs[getTodayKey()] || 0;
             statDailySessions.textContent = dashDailySessions.textContent;
-            
-            const lifetimeAcc = state.lifetimeStats.totalTrials > 0 
-                ? Math.round((state.lifetimeStats.totalCorrect / state.lifetimeStats.totalTrials) * 100) 
+
+            const lifetimeAcc = state.lifetimeStats.totalTrials > 0
+                ? Math.round((state.lifetimeStats.totalCorrect / state.lifetimeStats.totalTrials) * 100)
                 : 0;
             dashAccuracy.textContent = `${lifetimeAcc}%`;
             dashLevel.textContent = state.maxLevelReached;
 
-            // Render History Table
             renderHistoryTable();
         }
 
@@ -1326,7 +2263,6 @@
                 return;
             }
 
-            // Display latest 25 sessions
             const items = [...history].reverse().slice(0, 25);
             items.forEach(item => {
                 const tr = document.createElement('tr');
@@ -1368,15 +2304,16 @@
             if (!state.isPaused) {
                 state.isPaused = true;
                 clearTimers();
-                
+                bgAudio.pause();
+
                 if (state.phase === 'stimulus') {
                     const elapsed = Date.now() - state.trialStartTime;
                     state.trialTotalTime -= elapsed;
                 }
-                
+
                 state.lastPhase = state.phase;
                 state.phase = 'paused';
-                
+
                 ruleScreen.classList.add('hidden');
                 trainingContainer.classList.add('hidden');
                 pauseScreen.classList.remove('hidden');
@@ -1386,6 +2323,11 @@
                 pauseScreen.classList.add('hidden');
                 btnPause.textContent = 'Pause';
                 state.phase = state.lastPhase;
+                if (bgAudio.isPreviewing) {
+                    bgAudio.startSessionAudio();
+                } else {
+                    bgAudio.resume();
+                }
 
                 if (state.phase === 'rule') {
                     ruleScreen.classList.remove('hidden');
@@ -1446,6 +2388,7 @@
                 if (['rule', 'stimulus', 'paused'].includes(state.phase)) { e.preventDefault(); togglePause(); return; }
             }
             if (e.code === 'Space') {
+                if (settingsPanel.classList.contains('open')) return;
                 if (state.phase === 'dashboard') { e.preventDefault(); startSession(); return; }
                 else if (state.phase === 'welcome') { e.preventDefault(); beginTrialsSequence(); return; }
                 else if (state.phase === 'rule' && state.settings.autoAdvanceDelay == 0 && !state.isPaused) { e.preventDefault(); advanceToStimulus(); return; }
@@ -1461,26 +2404,26 @@
         navLogo.addEventListener('click', showDashboard);
         btnDashboard.addEventListener('click', showDashboard);
 
-        settingSessionMode.addEventListener('change', (e) => { 
-            state.settings.sessionMode = e.target.value; 
+        settingSessionMode.addEventListener('change', (e) => {
+            state.settings.sessionMode = e.target.value;
             toggleTimeControls();
-            saveStorage(); 
-        });
-        
-        settingSessionMinutes.addEventListener('input', (e) => { 
-            state.settings.sessionMinutes = parseInt(e.target.value) || 15; 
-            saveStorage(); 
+            saveStorage();
         });
 
-        settingProgressionMode.addEventListener('change', (e) => { 
-            state.settings.progressionMode = e.target.value; 
+        settingSessionMinutes.addEventListener('input', (e) => {
+            state.settings.sessionMinutes = parseInt(e.target.value) || 15;
+            saveStorage();
+        });
+
+        settingProgressionMode.addEventListener('change', (e) => {
+            state.settings.progressionMode = e.target.value;
             toggleAdaptiveControls();
             if (e.target.value === 'manual') state.level = state.settings.fixedLevel;
             statLevel.textContent = state.level;
-            saveStorage(); 
+            saveStorage();
             buildLevelGrid();
         });
-        
+
         settingAdaptiveUp.addEventListener('input', (e) => { state.settings.adaptiveUpThreshold = parseInt(e.target.value) || 5; saveStorage(); });
         settingAdaptiveDown.addEventListener('input', (e) => { state.settings.adaptiveDownThreshold = parseInt(e.target.value) || 3; saveStorage(); });
 
@@ -1501,9 +2444,10 @@
         function showDashboard() {
             clearTimers();
             clearInterval(state.globalTimerInterval);
+            bgAudio.stop();
             state.phase = 'dashboard';
             state.isPaused = false;
-            
+
             dashboardScreen.classList.remove('hidden');
             btnPause.classList.add('hidden');
             welcomeScreen.classList.add('hidden');
@@ -1512,20 +2456,21 @@
             trainingContainer.classList.add('hidden');
             summaryModal.classList.add('hidden');
             timerContainer.classList.add('hidden');
-            
+
             updateDashboardDisplay();
         }
 
         startBtn.addEventListener('click', beginTrialsSequence);
         startFromDashBtn.addEventListener('click', startSession);
         btnModalClose.addEventListener('click', dismissSummary);
-        
+
         function dismissSummary() {
             summaryModal.classList.add('hidden');
             showDashboard();
         }
 
         function startSession() {
+            if (bgAudio.isPreviewing) bgAudio.stop(true);
             dashboardScreen.classList.add('hidden');
             welcomeScreen.classList.remove('hidden');
             state.phase = 'welcome';
@@ -1540,17 +2485,16 @@
             state.consecutiveErrors = 0;
             state.timeElapsedSeconds = 0;
             state.isPaused = false;
-            
+
             if (state.settings.progressionMode === 'manual') state.level = state.settings.fixedLevel;
-            
-            // Track session peak level cleanly
+
             state.sessionPeakLevel = state.level;
             if (state.level > state.maxLevelReached) state.maxLevelReached = state.level;
-            
+
             statLevel.textContent = state.level;
-            
+
             welcomeScreen.classList.add('hidden');
-            btnPause.classList.remove('hidden'); 
+            btnPause.classList.remove('hidden');
 
             if (state.settings.sessionMode === 'time') {
                 timerContainer.classList.remove('hidden');
@@ -1561,7 +2505,7 @@
                         state.timeElapsedSeconds++;
                         const remaining = timeLimitSeconds - state.timeElapsedSeconds;
                         timerText.textContent = formatTime(remaining);
-                        
+
                         if (remaining <= 0) {
                             clearInterval(state.globalTimerInterval);
                             endSession();
@@ -1571,7 +2515,8 @@
             } else {
                 timerContainer.classList.add('hidden');
             }
-            
+
+            bgAudio.startSessionAudio();
             nextTrial();
         }
 
@@ -1625,8 +2570,8 @@
         function advanceToStimulus() {
             clearTimeout(state.autoAdvanceTimer);
             state.phase = 'stimulus';
-            state.inputLocked = false; 
-            
+            state.inputLocked = false;
+
             ruleScreen.classList.add('hidden');
             trainingContainer.classList.remove('hidden');
 
@@ -1653,13 +2598,12 @@
             const baseTime = 1300 - (state.level * 80);
             state.trialTotalTime = Math.max(120, Math.round(baseTime));
             state.trialStartTime = Date.now();
-            
+
             state.trialTimeout = setTimeout(() => {
                 if (state.phase === 'stimulus' && !state.isPaused) handleUserChoice(null);
             }, state.trialTotalTime);
         }
 
-        // Helper for Cross Sum calculation
         function isPrime(num) {
             if (num < 2) return false;
             for (let d = 2; d * d <= num; d++) {
@@ -1674,11 +2618,11 @@
 
         function generateTrialContent() {
             let rules = [];
-            
+
             if (state.settings.classicMode) {
                 rules.push('meaning', 'physical');
             }
-            
+
             if (state.settings.multiMode) {
                 const allMultiRules = [
                     'meaning', 'physical', 'category', 'part-whole',
@@ -1690,13 +2634,13 @@
                     if (enabled[r] !== false) rules.push(r);
                 });
             }
-            
+
             let activeRules = [...new Set(rules)];
             if (activeRules.length === 0) activeRules.push('meaning');
 
             const selectedRule = activeRules[Math.floor(Math.random() * activeRules.length)];
             state.currentTrialData.rule = selectedRule;
-            
+
             let isSame = Math.random() > 0.5;
             state.currentTrialData.isSame = isSame;
             state.currentTrialData.isInverted = state.settings.inversion && (Math.random() < 0.22);
@@ -1706,18 +2650,18 @@
                 const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
                 let lIdx = Math.floor(Math.random() * 9);
                 let rIdx = isSame ? lIdx : (lIdx + Math.floor(Math.random() * 8) + 1) % 9;
-                
+
                 state.currentTrialData.left = (lIdx + 1).toString();
                 state.currentTrialData.right = Math.random() > 0.5 ? words[rIdx] : romans[rIdx];
-                
+
             } else if (selectedRule === 'physical') {
                 const letters = ['A', 'B', 'D', 'E', 'G', 'H', 'M', 'N', 'Q', 'R'];
                 let l = letters[Math.floor(Math.random() * letters.length)];
                 let r = isSame ? l : letters[(letters.indexOf(l) + 1) % letters.length];
-                
+
                 state.currentTrialData.left = l;
                 state.currentTrialData.right = Math.random() > 0.5 ? r.toLowerCase() : r;
-                
+
             } else if (selectedRule === 'category') {
                 const categories = {
                     'fruit': ['APPLE', 'BANANA', 'CHERRY', 'GRAPE', 'MANGO'],
@@ -1728,14 +2672,14 @@
                 const keys = Object.keys(categories);
                 let lCat = keys[Math.floor(Math.random() * keys.length)];
                 let rCat = isSame ? lCat : keys[(keys.indexOf(lCat) + 1) % keys.length];
-                
+
                 let lWord = categories[lCat][Math.floor(Math.random() * categories[lCat].length)];
                 let rWord = categories[rCat][Math.floor(Math.random() * categories[rCat].length)];
-                
-                while(isSame && lWord === rWord) {
+
+                while (isSame && lWord === rWord) {
                     rWord = categories[rCat][Math.floor(Math.random() * categories[rCat].length)];
                 }
-                
+
                 state.currentTrialData.left = lWord;
                 state.currentTrialData.right = rWord;
 
@@ -1760,11 +2704,11 @@
                 const keys = Object.keys(colors);
                 let lCol = keys[Math.floor(Math.random() * keys.length)];
                 let rCol = isSame ? lCol : keys[(keys.indexOf(lCol) + 1) % keys.length];
-                
+
                 state.currentTrialData.left = colors[lCol][Math.floor(Math.random() * colors[lCol].length)];
                 state.currentTrialData.right = colors[rCol][Math.floor(Math.random() * colors[rCol].length)];
 
-                while(isSame && state.currentTrialData.left === state.currentTrialData.right) {
+                while (isSame && state.currentTrialData.left === state.currentTrialData.right) {
                     state.currentTrialData.right = colors[rCol][Math.floor(Math.random() * colors[rCol].length)];
                 }
 
@@ -1781,7 +2725,6 @@
                 state.currentTrialData.right = isSame ? pair[1] : pairs[(pairs.indexOf(pair) + 1) % pairs.length][1];
 
             } else if (selectedRule === 'cross-sum') {
-                // Cross Sum Task Mode
                 let n1 = Math.floor(Math.random() * 88) + 11;
                 let cs1 = getCrossSum(n1);
                 let n2;
@@ -1808,8 +2751,7 @@
                 state.currentTrialData.right = n2.toString();
 
             } else if (selectedRule === 'modulo') {
-                // Modulo Task Mode
-                let divisor = Math.floor(Math.random() * 4) + 3; // 3, 4, 5, 6
+                let divisor = Math.floor(Math.random() * 4) + 3;
                 let rem = Math.floor(Math.random() * divisor);
                 let mult = Math.floor(Math.random() * 6) + 2;
                 let dividend = mult * divisor + rem;
@@ -1897,7 +2839,6 @@
                 }
             }
 
-            // Continuously track peak levels
             if (state.level > state.sessionPeakLevel) state.sessionPeakLevel = state.level;
             if (state.level > state.maxLevelReached) {
                 state.maxLevelReached = state.level;
@@ -1958,6 +2899,7 @@
         function endSession() {
             clearTimers();
             clearInterval(state.globalTimerInterval);
+            bgAudio.stop();
             state.phase = 'dashboard';
             btnPause.classList.add('hidden');
             trainingContainer.classList.add('hidden');
@@ -1977,17 +2919,15 @@
                 }
             }
 
-            // Double check peak levels
             if (state.level > state.sessionPeakLevel) state.sessionPeakLevel = state.level;
             if (state.sessionPeakLevel > state.maxLevelReached) state.maxLevelReached = state.sessionPeakLevel;
 
             const finalAcc = state.totalCount > 0 ? Math.round((state.correctCount / state.totalCount) * 100) : 0;
-            
-            // Store Session Log in History
+
             if (!state.lifetimeStats.history) state.lifetimeStats.history = [];
             const d = new Date();
             const dateStr = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-            
+
             state.lifetimeStats.history.push({
                 dateStr: dateStr,
                 mode: state.settings.sessionMode,
@@ -1999,7 +2939,7 @@
             state.lifetimeStats.totalSessions++;
             state.lifetimeStats.totalTrials += state.totalCount;
             state.lifetimeStats.totalCorrect += state.correctCount;
-            
+
             const today = getTodayKey();
             state.lifetimeStats.dailyLogs[today] = (state.lifetimeStats.dailyLogs[today] || 0) + 1;
             saveStorage();
